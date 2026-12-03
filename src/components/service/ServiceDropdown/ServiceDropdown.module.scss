@@ -1,0 +1,73 @@
+@use "../../../styles/variables" as *;
+
+.dropdown {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: fluid(3); // Figma: 3px lower than the tabs
+}
+
+// White "speech bubble" from the design (220 × 69), text on top, chevron below.
+// Sizes shrink smoothly with the screen (see fluid() in styles/_variables.scss).
+.button {
+  position: relative;
+  width: fluid(220);
+  height: fluid(69);
+  padding: fluid(9) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(18);
+  border: none;
+  background: url("../../../assets/serviceNav/dropdown-bg.svg") no-repeat center / 100% 100%;
+  color: $color-primary;
+  font: inherit;
+  font-size: fluid(20);
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chevron {
+  display: block;
+  width: fluid(14.8);
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+// List of all services (not in the design — styled like the mobile menu)
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  min-width: fluid(300);
+  margin: 0;
+  padding: fluid(10);
+  list-style: none;
+  background: #fbfbfb;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.item {
+  display: block;
+  padding: fluid(9) fluid(16);
+  border-radius: 16px;
+  color: #262525;
+  font-size: fluid(18);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba($color-accent, 0.5);
+  }
+}
+
+.itemActive,
+.itemActive:hover {
+  background: $color-accent;
+}

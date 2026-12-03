@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <!-- Google Consent Mode v2 + Google Tag Manager (только после согласия) -->
+    <!-- Google Consent Mode v2 + Google Tag Manager (only after consent) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
 
-      // По умолчанию всё запрещено, пока посетитель не нажал «Alle akzeptieren».
+      // Everything is denied by default until the visitor clicks "Alle akzeptieren".
       gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
@@ -14,9 +14,13 @@
         analytics_storage: 'denied'
       });
 
-      // Вызывается баннером после согласия. До этого GTM вообще не загружается.
+      // Google gets data only from the real site. On localhost and on Vercel
+      // test URLs (*.vercel.app) GTM is never loaded, so tests don't count as visits or leads.
+      var isLiveSite = /(^|\.)putzzilla\.com$/.test(location.hostname);
+
+      // Called by the banner after consent. GTM is not loaded at all before that.
       window.loadGTM = function () {
-        if (window.__gtmLoaded) return;
+        if (!isLiveSite || window.__gtmLoaded) return;
         window.__gtmLoaded = true;
         gtag('consent', 'update', {
           ad_storage: 'granted',
@@ -31,7 +35,7 @@
         })(window,document,'script','dataLayer','GTM-TP7LZ667');
       };
 
-      // Посетитель уже согласился раньше — загружаем сразу.
+      // The visitor already consented earlier, so load right away.
       if (/(?:^|;\s*)cookieConsent=accepted(?:;|$)/.test(document.cookie)) {
         window.loadGTM();
       }
@@ -63,7 +67,7 @@
     <meta name="theme-color" content="#0d6b5f" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
-    <!-- 🌐 Open Graph (для Facebook, LinkedIn, Telegram) -->
+    <!-- 🌐 Open Graph (for Facebook, LinkedIn, Telegram) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://putzzilla.com/" />
     <meta property="og:title" content="Clean Company – Professionelle Reinigung" />

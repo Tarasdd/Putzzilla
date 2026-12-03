@@ -1,5 +1,5 @@
-// Отправка заявок с сайта на нашу серверную функцию /api/send-request.
-// Секретов здесь нет: токен Telegram хранится только на сервере.
+// Sends form requests to our serverless function /api/send-request.
+// No secrets here: the Telegram token lives on the server only.
 
 export type AppointmentRequest = {
   type: "appointment";
@@ -17,6 +17,9 @@ export type CallbackRequest = {
   type: "callback";
   phone: string;
   time: string;
+  name?: string;
+  /** URL of the page the form was sent from, e.g. /augsburg/fensterreinigung */
+  page?: string;
 };
 
 export async function sendRequest(data: AppointmentRequest | CallbackRequest): Promise<void> {

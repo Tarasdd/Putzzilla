@@ -1,15 +1,15 @@
-import AppointmentSection from "../../components/AppointmentSection/AppointmentSection";
-import CallRequestForm from "../../components/CallRequestForm/CallRequestForm";
-import ClientsSection from "../../components/ClientsSection/ClientsSection";
-import ContactForm from "../../components/ContactForm/ContactForm";
-import ConvincedSection from "../../components/ConvincedSection/ConvincedSection";
-import DevicesSection from "../../components/DevicesSection/DeviceSection";
-import Footer from "../../components/Footer/Footer";
-import Header from "../../components/Header/Header";
-import HeroSection from "../../components/HeroSection/HeroSection";
-import OurServicesSection from "../../components/OurServicesSection/OurServicesSection";
-import VipBenefits from "../../components/VipBenefits/VipBenefits";
-import VIPSection from "../../components/VIPSection/VIPSection";
+import AppointmentSection from "../../components/home/AppointmentSection/AppointmentSection";
+import CallRequestForm from "../../components/shared/CallRequestForm/CallRequestForm";
+import ClientsSection from "../../components/home/ClientsSection/ClientsSection";
+import ContactForm from "../../components/shared/ContactForm/ContactForm";
+import ConvincedSection from "../../components/home/ConvincedSection/ConvincedSection";
+import DevicesSection from "../../components/home/DevicesSection/DeviceSection";
+import Footer from "../../components/shared/Footer/Footer";
+import Header from "../../components/home/Header/Header";
+import HeroSection from "../../components/home/HeroSection/HeroSection";
+import OurServicesSection from "../../components/home/OurServicesSection/OurServicesSection";
+import VipBenefits from "../../components/home/VipBenefits/VipBenefits";
+import VIPSection from "../../components/home/VIPSection/VIPSection";
 
 function MainPage() {
 

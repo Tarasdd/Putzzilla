@@ -1,7 +1,7 @@
 // Vercel Serverless Function: POST /api/send-request
-// Принимает данные формы с сайта и пересылает их в Telegram.
-// Токен бота и chat_id живут только здесь, в переменных окружения Vercel,
-// и никогда не попадают в браузер.
+// Receives form data from the site and forwards it to Telegram.
+// The bot token and chat_id live only here, in Vercel environment variables,
+// and never reach the browser.
 
 type AppointmentPayload = {
   type: "appointment";
@@ -19,14 +19,16 @@ type CallbackPayload = {
   type: "callback";
   phone: string;
   time?: string;
+  name?: string;
+  page?: string;
 };
 
 type Payload = AppointmentPayload | CallbackPayload;
 
 const MAX_LEN = 1000;
 
-// Telegram parse_mode=HTML: экранируем ввод, чтобы символы < > & не ломали сообщение
-// и пользователь не мог подставить свою разметку.
+// Telegram parse_mode=HTML: escape input so < > & don't break the message
+// and users can't inject their own markup.
 const esc = (value: unknown): string =>
   String(value ?? "")
     .slice(0, MAX_LEN)
@@ -47,7 +49,13 @@ function validate(body: unknown): Payload | null {
 
   if (data.type === "callback") {
     if (!isPhone(data.phone)) return null;
-    return { type: "callback", phone: data.phone, time: data.time as string };
+    return {
+      type: "callback",
+      phone: data.phone,
+      time: data.time as string,
+      name: data.name as string,
+      page: data.page as string,
+    };
   }
 
   if (data.type === "appointment") {
@@ -74,8 +82,10 @@ function buildMessage(p: Payload): string {
     return `
 📞 <b>Нова заявка: передзвонити клієнту</b>
 ━━━━━━━━━━━━━━━━━━
+👤 <b>Ім’я:</b> ${esc(p.name) || "-"}
 📱 <b>Телефон:</b> ${esc(p.phone)}
 🕒 <b>Зручний час:</b> ${esc(p.time) || "-"}
+🌐 <b>Сторінка:</b> ${esc(p.page) || "-"}
 `;
   }
 
@@ -138,6 +148,6 @@ export async function POST(request: Request): Promise<Response> {
     console.error(`Telegram: delivered ${delivered}/${chatIds.length}`);
   }
 
-  // Заявка считается принятой, если её получил хотя бы один из адресатов.
+  // The request counts as accepted if at least one recipient got it.
   return delivered > 0 ? json(200, { ok: true }) : json(502, { ok: false, error: "Delivery failed" });
 }

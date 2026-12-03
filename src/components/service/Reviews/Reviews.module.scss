@@ -1,0 +1,339 @@
+@use "../../../styles/variables" as *;
+
+// Grey section over the full width with wavy top and bottom edges.
+// The waves are two SVGs (::before above, ::after below) that stretch with the screen.
+// Desktop: cards in a row. Below 768px: swipe slider with dots.
+
+$bg: #efeff1;
+$wave-top: 8.33vw;     // 120 / 1440
+$wave-bottom: 6.25vw;  // 90 / 1440
+
+.reviews {
+    position: relative;
+    margin: calc(#{fluid(120)} + #{$wave-top}) 0 $wave-bottom;
+    padding: fluid(40) 0 fluid(50);
+    background: $bg;
+    font-family: $font-base;
+    color: #000;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        pointer-events: none;
+    }
+
+    // -1px overlap, so no thin white line shows between wave and grey block
+    &::before {
+        bottom: calc(100% - 1px);
+        height: $wave-top;
+        background-image: url("../../../assets/serviceReviews/reviews-wave-top.svg");
+    }
+
+    &::after {
+        top: calc(100% - 1px);
+        height: $wave-bottom;
+        background-image: url("../../../assets/serviceReviews/reviews-wave-bottom.svg");
+    }
+}
+
+.title {
+    margin: 0;
+    color: #000; // global h2 style makes it green, the design has black
+    font-size: fluid(44);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+// ---- Cards ----
+$card-gap: fluid(48);
+
+.slider {
+    position: relative; // arrows are placed inside
+    max-width: 1440px;
+    margin: fluid(80) auto 0;
+}
+
+.list {
+    position: relative; // card.offsetLeft in Reviews.tsx is measured from here
+    display: flex;
+    justify-content: center; // 1–3 reviews: centered
+    gap: $card-gap;
+    margin: 0;
+    padding: fluid(8) fluid(117) fluid(24); // top/bottom: room for the card shadow
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: fluid(117);
+    scrollbar-width: none; // hide the scrollbar (Firefox)
+
+    &::-webkit-scrollbar {
+        display: none; // hide the scrollbar (Chrome, Safari)
+    }
+}
+
+// 4+ reviews: the row scrolls, so it must start on the left
+.scrollable .list {
+    justify-content: flex-start;
+}
+
+// Exactly 3 cards fit next to each other on desktop
+.card {
+    flex: 0 0 calc((100% - 2 * #{$card-gap}) / 3);
+    scroll-snap-align: start;
+}
+
+.figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    min-height: fluid(430);
+    margin: 0;
+    padding: fluid(44) fluid(40);
+    border-radius: fluid(36);
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: fluid(110);
+    height: fluid(110);
+    border-radius: 50%;
+    background: #d9d9d9;
+    color: #fff;
+    font-size: max(18px, #{fluid(34)});
+    font-weight: 600;
+    object-fit: cover;
+}
+
+.name {
+    margin-top: fluid(24);
+    font-size: max(16px, #{fluid(24)});
+    font-weight: 500;
+    text-align: center;
+}
+
+.stars {
+    display: flex;
+    gap: fluid(4);
+    margin-top: fluid(10);
+
+    svg {
+        width: max(16px, #{fluid(22)});
+        height: max(16px, #{fluid(22)});
+    }
+}
+
+.starFull {
+    fill: #f5b301;
+    color: #f5b301;
+}
+
+.starEmpty {
+    fill: #e0e0e0;
+    color: #e0e0e0;
+}
+
+.text {
+    position: relative;
+    margin: fluid(24) 0 0;
+
+    // Big soft quote mark behind the text
+    &::before {
+        content: "“";
+        position: absolute;
+        top: fluid(-34);
+        left: fluid(-10);
+        color: rgba($color-primary, 0.12);
+        font-family: Georgia, serif;
+        font-size: max(56px, #{fluid(90)});
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    p {
+        position: relative;
+        margin: 0;
+        color: #4a4a4a;
+        font-size: max(14px, #{fluid(18)});
+        line-height: 1.55;
+        text-align: center;
+    }
+}
+
+// ---- Arrows (desktop, only with 4+ reviews) ----
+.arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max(40px, #{fluid(52)});
+    height: max(40px, #{fluid(52)});
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    color: $color-primary;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-50%) scale(1.08);
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 3px;
+    }
+
+    svg {
+        width: 55%;
+        height: 55%;
+    }
+}
+
+.arrowPrev { left: fluid(40); }
+.arrowNext { right: fluid(40); }
+
+// ---- Dots: desktop only with 4+ reviews, phones always ----
+.dots {
+    display: none;
+}
+
+.scrollable .dots {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: fluid(16);
+}
+
+.dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    // The button is 24px high (easy to tap), the visible dot is drawn by ::before
+    &::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 4px;
+        background: #b4b4b4;
+        transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+}
+
+.dotActive {
+    width: 34px;
+
+    &::before {
+        width: 22px;
+        background: $color-primary;
+    }
+}
+
+// ---- Phones (< 768px) ----
+@include below(tablet) {
+    .reviews {
+        margin: calc(64px + 11vw) 0 9vw;
+        padding: 16px 0 24px;
+
+        &::before { height: 11vw; }
+        &::after { height: 9vw; }
+    }
+
+    .title {
+        font-size: clamp(20px, 5.4vw, 26px);
+        font-weight: 500;
+    }
+
+    // Slider: first card starts at the side padding, the next one peeks in
+    .slider {
+        margin-top: 24px;
+    }
+
+    .list,
+    .scrollable .list {
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 6px clamp(20px, 12vw, 48px) 12px;
+        scroll-padding-inline: clamp(20px, 12vw, 48px);
+    }
+
+    .card {
+        flex-basis: min(60vw, 280px);
+    }
+
+    // Phones: swipe instead of arrows
+    .arrow {
+        display: none;
+    }
+
+    .figure {
+        min-height: 290px;
+        padding: 28px 20px;
+        border-radius: 28px;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .avatar {
+        width: 76px;
+        height: 76px;
+    }
+
+    .name {
+        margin-top: 14px;
+    }
+
+    .text {
+        margin-top: 14px;
+    }
+
+    // Phones: dots always (when there is more than one review)
+    .dots,
+    .scrollable .dots {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 12px;
+    }
+
+    .stars {
+        margin-top: 8px;
+    }
+
+    .text::before {
+        top: -26px;
+        left: -6px;
+    }
+}

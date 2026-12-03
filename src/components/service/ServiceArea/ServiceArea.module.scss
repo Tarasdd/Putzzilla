@@ -1,0 +1,236 @@
+@use "../../../styles/variables" as *;
+
+.area {
+    max-width: 1440px;
+    margin: 0 auto;
+    margin-top: fluid(140);
+    padding: fluid(120) fluid(117) 0;
+    font-family: $font-base;
+    color: #000;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: fluid(560) 1fr;
+    grid-template-areas:
+        "card text"
+        "card button";
+    grid-template-rows: auto 1fr;
+    column-gap: fluid(90);
+}
+
+// ---- Right side: heading and text ----
+.textBlock {
+    grid-area: text;
+}
+
+.bar {
+    width: fluid(153);
+    height: max(3px, #{fluid(6)});
+    border-radius: 3px;
+    background: $color-primary;
+}
+
+.title {
+    max-width: fluid(560);
+    margin: fluid(34) 0 0;
+    color: #000;
+    font-size: fluid(44);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.text {
+    margin: fluid(36) 0 0;
+    color: #1f1f1f;
+    font-size: max(15px, #{fluid(19)});
+    line-height: 1.65;
+
+    & + & {
+        margin-top: fluid(22);
+    }
+}
+
+// ---- Card "Auf einen Blick" ----
+.card {
+    grid-area: card;
+    align-self: start;
+    padding: fluid(52) fluid(56);
+    border: 1px solid #ece6d6;
+    border-radius: fluid(36);
+    background: $color-bg-soft;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.cardTitle {
+    display: flex;
+    align-items: center;
+    gap: fluid(14);
+    margin: 0;
+    color: #000;
+    font-size: max(15px, #{fluid(20)});
+    font-weight: 500;
+}
+
+.pin {
+    width: max(18px, #{fluid(22)});
+    height: max(18px, #{fluid(22)});
+    color: $color-primary;
+}
+
+.numbers {
+    display: flex;
+    gap: fluid(48);
+    margin: fluid(40) 0 0;
+    padding: 0 0 fluid(36);
+    border-bottom: 1px solid #ddd8cb;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        min-width: fluid(150);
+    }
+}
+
+.number {
+    color: $color-primary;
+    font-size: fluid(52);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.label {
+    margin-top: fluid(12);
+    color: #555;
+    font-size: max(13px, #{fluid(15)});
+}
+
+.places {
+    margin: fluid(36) 0 0;
+    color: #1f1f1f;
+    font-size: max(13px, #{fluid(16)});
+    line-height: 1.55;
+
+    & + & {
+        margin-top: fluid(24);
+    }
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+// ---- Button ----
+.button {
+    grid-area: button;
+    align-self: start;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: fluid(20);
+    margin-top: fluid(48);
+    padding: fluid(22) fluid(44);
+    border-radius: 999px;
+    background: #afeaac;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: #1f1f1f;
+    font-size: max(16px, #{fluid(24)});
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background: #9be09a;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 3px;
+    }
+}
+
+.phoneIcon {
+    width: max(18px, #{fluid(26)});
+    height: max(18px, #{fluid(26)});
+}
+
+// ---- Phones (< 768px) ----
+@include below(tablet) {
+    .area {
+        padding: 64px clamp(20px, 5.6vw, 40px) 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "text"
+            "card"
+            "button";
+        grid-template-rows: auto;
+    }
+
+    .bar {
+        width: 92px;
+    }
+
+    .title {
+        max-width: none;
+        margin-top: 16px;
+        font-size: clamp(20px, 5.4vw, 26px);
+    }
+
+    .text {
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.6;
+
+        & + & {
+            margin-top: 24px;
+        }
+    }
+
+    .card {
+        margin-top: 24px;
+        padding: 24px 24px 28px;
+        border-radius: 28px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .numbers {
+        gap: 24px;
+        margin-top: 14px;
+        padding-bottom: 14px;
+
+        li {
+            flex: 1;
+            min-width: 0;
+        }
+    }
+
+    .number {
+        font-size: 26px;
+    }
+
+    .label {
+        margin-top: 4px;
+        font-size: 14px;
+    }
+
+    .places {
+        margin-top: 18px;
+        font-size: 15px;
+
+        & + & {
+            margin-top: 16px;
+        }
+    }
+
+    .button {
+        justify-self: stretch;
+        justify-content: center;
+        gap: 28px;
+        margin-top: 20px;
+        padding: 14px 20px;
+        font-size: 18px;
+    }
+}

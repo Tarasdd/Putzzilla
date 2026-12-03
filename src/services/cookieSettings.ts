@@ -1,4 +1,4 @@
-// Повторное открытие cookie-баннера (например, из футера или со страницы Datenschutz).
+// Reopens the cookie banner (e.g. from the footer or the privacy policy page).
 export const OPEN_COOKIE_SETTINGS_EVENT = "open-cookie-settings";
 
 export const openCookieSettings = () => {

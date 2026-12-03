@@ -1,5 +1,5 @@
-/* Шрифт Inter подключается локально (@fontsource-variable/inter в main.tsx),
-   без запросов к Google Fonts. */
+/* Inter is self-hosted (@fontsource-variable/inter in main.tsx),
+   no requests to Google Fonts. */
 
 
 * {

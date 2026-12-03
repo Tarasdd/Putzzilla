@@ -1,0 +1,214 @@
+@use "../../../styles/variables" as *;
+
+// Desktop: vertical line in the middle, steps go left / right in turn
+// and overlap a bit in height (like in Figma).
+// Below 768px: line on the left, all texts on the right.
+
+$circle: fluid(64);
+$row: fluid(150);        // distance between two circles
+$line-color: #cdd7d6;
+
+.process {
+    max-width: 1440px;
+    margin: 0 auto;
+    margin-top: fluid(60);
+    padding: fluid(120) fluid(117) 0;
+    font-family: $font-base;
+    color: #000;
+}
+
+.title {
+    margin: 0;
+    color: #000; // global h2 style makes it green, the design has black
+    font-size: fluid(48);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.steps {
+    margin: fluid(100) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Every step is a row: [left text] [circle] [right text]
+.step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr $circle 1fr;
+    column-gap: fluid(70);
+    height: 11rem; // fixed, the text may stick out below (the next text is on the other side)
+
+    &:last-child {
+        height: auto;
+    }
+
+    // Grey line from this circle down to the next one
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: $circle;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        background: $line-color;
+    }
+}
+
+.circle {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $circle;
+    height: $circle;
+    border-radius: 50%;
+    background: $color-primary;
+    color: #fff;
+    font-size: max(16px, #{fluid(26)});
+    font-weight: 500;
+}
+
+// Last step: yellow circle with a check mark
+.circleDone {
+    border: 1px solid $color-primary;
+    background: $color-accent;
+    color: $color-primary;
+
+    svg {
+        width: 50%;
+        height: 50%;
+    }
+}
+
+.content {
+    grid-row: 1;
+    max-width: fluid(560);
+    margin-top: calc(#{$circle} * -0.5); // heading starts a bit above the circle
+}
+
+.left .content {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+}
+
+.right .content {
+    grid-column: 3;
+    justify-self: start;
+    text-align: left;
+}
+
+.stepTitle {
+    margin: 0;
+    color: #000;
+    font-size: max(17px, #{fluid(27)});
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.stepText {
+    margin: fluid(16) 0 0;
+    color: #2f2f2f;
+    font-size: max(15px, #{fluid(20)});
+    line-height: 1.5;
+}
+
+// ---- Appear animation (class .hidden is set in Process.tsx until the step scrolls into view) ----
+// Order: circle pops in → text slides in from the side → line grows down to the next step.
+.circle {
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.content {
+    transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+}
+
+.step:not(:last-child)::after {
+    transform-origin: top;
+    transition: transform 0.6s ease 0.4s;
+}
+
+.hidden {
+    .circle {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    .content {
+        opacity: 0;
+    }
+
+    &.left .content {
+        transform: translateX(-40px);
+    }
+
+    &.right .content {
+        transform: translateX(40px);
+    }
+
+    &:not(:last-child)::after {
+        transform: translateX(-50%) scaleY(0);
+    }
+}
+
+// ---- Phones (< 768px) ----
+@include below(tablet) {
+    .process {
+        padding: 64px clamp(20px, 8.2vw, 40px) 0;
+    }
+
+    .title {
+        font-size: clamp(22px, 5.6vw, 30px);
+    }
+
+    .steps {
+        margin-top: 32px;
+    }
+
+    .step {
+        grid-template-columns: 40px 1fr;
+        column-gap: 16px;
+        height: auto;
+        padding-bottom: 28px;
+        height: 11.5rem;
+
+        &:last-child {
+            padding-bottom: 0;
+        }
+
+        &:not(:last-child)::after {
+            top: 40px;
+            left: 20px;
+        }
+    }
+
+    .circle {
+        grid-column: 1;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    // All texts on the right of the line
+    .left .content,
+    .right .content {
+        grid-column: 2;
+        justify-self: start;
+        max-width: none;
+        margin-top: 8px;
+        text-align: left;
+    }
+
+    .stepTitle {
+        font-size: 16px;
+    }
+
+    .stepText {
+        margin-top: 6px;
+        font-size: 14px;
+    }
+}

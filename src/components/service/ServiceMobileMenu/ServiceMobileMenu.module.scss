@@ -1,0 +1,108 @@
+@use "../../../styles/variables" as *;
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+
+.open {
+  visibility: visible;
+  transition: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(60, 67, 56, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  .open & {
+    opacity: 1;
+  }
+}
+
+// Panel: 342px wide in the design, with a 48px gap on the left on narrow phones
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(342px, calc(100% - 48px));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fbfbfb;
+  border-radius: $radius-md 0 0 $radius-md;
+  overflow-y: auto;
+  font-family: $font-base;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+
+  .open & {
+    transform: translateX(0);
+  }
+}
+
+// Green wave with the logo and the close button
+.top {
+  position: relative;
+  flex-shrink: 0;
+  height: 167px;
+  background: url("../../../assets/serviceNav/drawer-wave.svg") no-repeat top / 100% 100%;
+}
+
+.logo {
+  position: absolute;
+  top: 38px;
+  left: 28px;
+  width: 53px;
+  height: 53px;
+}
+
+.close {
+  position: absolute;
+  top: 44px;
+  right: 30px;
+  display: flex;
+  padding: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 17px 20px 24px;
+}
+
+.item {
+  padding: 9px 22px;
+  border-radius: 16px;
+  color: #262525;
+  font-size: 20px;
+  line-height: normal;
+  text-decoration: none;
+}
+
+.itemActive {
+  background: $color-accent;
+}
+
+// "Anruf" button pinned to the bottom of the panel
+.call {
+  flex-shrink: 0;
+  margin: auto 31px 44px;
+  padding: 13px;
+  border-radius: 30px;
+  background: #afeaac;
+  box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.25);
+  color: #2f2f2f;
+  font-size: 20px;
+  text-align: center;
+  text-decoration: none;
+}

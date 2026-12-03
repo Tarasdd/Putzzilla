@@ -1,0 +1,219 @@
+@use "../../../styles/variables" as *;
+
+// Desktop: text on the left, big round photo on the right.
+// Below 768px: green card with centered white text, the photo overlaps its bottom edge.
+
+.stats {
+    max-width: 1440px;
+    margin: 0 auto;
+    margin-top: fluid(180);
+    padding: fluid(100) fluid(117) 0;
+    font-family: $font-base;
+    color: #000;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: fluid(60);
+    max-width: fluid(1034);
+    margin: 0 auto;
+}
+
+.content {
+    max-width: fluid(520);
+}
+
+.title {
+    margin: 0;
+    color: #1f1f1f; // global h2 style makes it green, only the number is green here
+    font-size: fluid(54);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+// Desktop: every part of the heading on its own line.
+// highlight is inline-block (not inline), so the appear animation can move it.
+.titleStart,
+.titleEnd {
+    display: block;
+}
+
+.highlight {
+    display: inline-block;
+    color: $color-primary;
+}
+
+.text {
+    margin: fluid(36) 0 0;
+    color: #333;
+    font-size: max(15px, #{fluid(24)});
+    line-height: 1.5;
+}
+
+.note {
+    margin: fluid(44) 0 0;
+    color: $color-primary;
+    font-size: max(11px, #{fluid(14)});
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+// ---- Round photo with the number ----
+.media {
+    position: relative;
+    flex-shrink: 0;
+    width: fluid(492);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: fluid(84);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.815);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums; // all digits same width, so the counter doesn't jitter
+}
+
+// ---- Appear animation (experimental) ----
+// Classes .hidden / .visible are set in Stats.tsx. Without them (no JS,
+// or animations turned off in the system) everything is simply visible.
+//
+// Order: circle opens from the center + photo zooms out → number counts up →
+// heading lines come up one by one → text.
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+.visible,
+.hidden {
+    .media {
+        transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .photo {
+        transition: transform 2s $ease-out;
+    }
+
+    .badge {
+        transition: opacity 0.6s ease 0.4s, transform 0.8s $ease-out 0.4s;
+    }
+
+    .titleStart,
+    .highlight,
+    .titleEnd,
+    .text,
+    .note {
+        transition: opacity 0.7s ease, transform 0.8s $ease-out;
+    }
+
+    .highlight { transition-delay: 0.15s; }
+    .titleEnd { transition-delay: 0.3s; }
+    .text { transition-delay: 0.5s; }
+    .note { transition-delay: 0.65s; }
+}
+
+.hidden {
+    .media {
+        clip-path: circle(0% at 50% 50%);
+    }
+
+    .photo {
+        transform: scale(1.35);
+    }
+
+    .badge {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    .titleStart,
+    .highlight,
+    .titleEnd,
+    .text,
+    .note {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+.visible .media {
+    clip-path: circle(50% at 50% 50%);
+}
+
+// ---- Phones (< 768px) ----
+@include below(tablet) {
+    .stats {
+        padding: 64px clamp(20px, 6vw, 40px) 0;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 0;
+        max-width: 340px;
+    }
+
+    // Green card
+    .content {
+        width: 100%;
+        max-width: none;
+        padding: 32px 24px 96px; // big bottom padding: the photo overlaps it
+        border-radius: 22px;
+        background: $color-primary;
+        text-align: center;
+    }
+
+    .title {
+        color: #fff;
+        font-size: clamp(20px, 5.6vw, 24px);
+        line-height: 1.25;
+    }
+
+    // Phone: "Schon über" on line 1, "200.000 m² gereinigt" on line 2
+    .highlight {
+        color: $color-accent;
+    }
+
+    // Same line as the number; inline-block so the appear animation can move it
+    .titleEnd {
+        display: inline-block;
+    }
+
+    .text {
+        margin-top: 40px;
+        color: #fff;
+        font-size: 17px;
+    }
+
+    // Not in the mobile design
+    .note {
+        display: none;
+    }
+
+    .media {
+        width: min(50vw, 190px);
+        margin-top: -72px;
+        border: 3px solid #fff;
+    }
+
+    .badge {
+        font-size: clamp(24px, 6vw, 36px);
+    }
+}

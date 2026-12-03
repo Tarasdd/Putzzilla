@@ -1,0 +1,136 @@
+@use "../../../styles/variables" as *;
+
+// Desktop sizes come from the Figma frame (1440) and shrink smoothly via fluid().
+// Below 768px: text on top, photo underneath (Figma mobile frame, 390).
+// No background here: the header wave hangs behind this section.
+
+.hero {
+  position: relative;
+  overflow-x: clip; // the photo bleeds past the right edge, as in the design
+  font-family: $font-base;
+}
+
+.inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: fluid(121) fluid(117) fluid(74);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: fluid(704);
+}
+
+.title {
+  max-width: fluid(619);
+  margin: 0;
+  color: #000;
+  font-size: fluid(64);
+  font-weight: 600;
+  line-height: 1.046;
+}
+
+.tagline {
+  max-width: fluid(617);
+  margin: fluid(34) 0 0;
+  color: $color-primary;
+  font-size: fluid(36);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.43;
+  letter-spacing: 0.02em;
+}
+
+.divider {
+  width: fluid(140);
+  height: max(2px, #{fluid(4)});
+  margin-top: fluid(28);
+  border-radius: 14px;
+  background: #cdd7d6;
+}
+
+.text {
+  margin: fluid(38) 0 0;
+  color: #000;
+  font-size: fluid(32);
+  font-weight: 400;
+  line-height: normal;
+}
+
+// ---- Photo in the blob shape ----
+.media {
+  position: absolute;
+  top: fluid(88);
+  left: fluid(795);
+  width: fluid(745);
+  filter: drop-shadow(0 #{fluid(12)} #{fluid(20)} rgba(0, 0, 0, 0.25));
+}
+
+.blob {
+  aspect-ratio: 744.68 / 477.93;
+  // Same blob on every page; it stretches to the box, so one SVG fits desktop and mobile
+  -webkit-mask: url("../../../assets/serviceHero/hero-blob-mask.svg") no-repeat center / 100% 100%;
+  mask: url("../../../assets/serviceHero/hero-blob-mask.svg") no-repeat center / 100% 100%;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mirror {
+  transform: scaleX(-1);
+}
+
+// ---- Phones (< 768px) ----
+// Figma mobile frame (390): text at x 25, photo 325 × 182 at x 99, 14px under the text.
+@include below(tablet) {
+  .inner {
+    padding: clamp(40px, 14vw, 72px) clamp(20px, 6.4vw, 40px) 16px;
+  }
+
+  .content {
+    max-width: 560px;
+  }
+
+  .title {
+    max-width: clamp(258px, 66vw, 460px);
+    color: #4a4a4a;
+    font-size: clamp(24px, 6.15vw, 34px);
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .tagline {
+    max-width: clamp(258px, 66vw, 460px);
+    margin-top: 4px;
+    font-size: clamp(16px, 4.1vw, 20px);
+  }
+
+  .divider {
+    width: clamp(108px, 27.7vw, 140px);
+    height: 2px;
+    margin-top: 5px;
+  }
+
+  .text {
+    margin-top: 8px;
+    font-size: clamp(14px, 3.6vw, 18px);
+    max-width: clamp(280px, 66vw, 460px);
+  }
+
+  .media {
+    position: static;
+    width: 83.2vw;
+    margin: 14px 0 0 19vw; // photo starts at 25.4vw from the screen edge
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.25));
+  }
+
+  .blob {
+    aspect-ratio: 324.5 / 181.38;
+  }
+}

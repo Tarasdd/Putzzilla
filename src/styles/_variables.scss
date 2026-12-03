@@ -1,0 +1,53 @@
+// Shared design variables.
+// Usage in .module.scss:  @use "<path to src>/styles/variables" as *;
+
+@use "sass:map";
+@use "sass:math";
+
+// ---- Colors ----
+$color-primary: #1c6b65;        // main dark green (header, accent headings)
+$color-primary-dark: #0d6b5f;   // buttons, cookie banner
+$color-accent: #fcee96;         // yellow accent (active tab, icons)
+$color-text: #1f1f1f;           // body text
+$color-bg: #ffffff;
+$color-bg-soft: #f9f6ee;        // light section background
+$color-cta: #b5e8b0;            // light green "Anruf" button (subpage mockup)
+
+// ---- Typography ----
+$font-base: "Inter Variable", "Inter", sans-serif;
+
+// ---- Sizes ----
+$radius-sm: 12px;
+$radius-md: 20px;
+$radius-pill: 999px;
+$container-width: 1200px;
+
+// ---- Breakpoints ----
+// Small mobile  320–479
+// Mobile        480–767
+// Tablet        768–1023
+// Laptop       1024–1279
+// Desktop      1280–1440+  (design frame: 1440)
+$breakpoints: (
+  mobile: 480px,
+  tablet: 768px,
+  laptop: 1024px,
+  desktop: 1280px,
+);
+
+// Styles for screens narrower than the given breakpoint.
+// @include below(laptop) { ... }  → tablets and phones (< 1024px)
+@mixin below($name) {
+  @media (max-width: #{map.get($breakpoints, $name) - 0.02px}) {
+    @content;
+  }
+}
+
+// Size that shrinks smoothly with the screen width and never exceeds the design value.
+// fluid(20) → 20px on a 1440px screen, ~14px at 1024px.
+@function fluid($px, $design-width: 1440) {
+  @return min(#{$px}px, #{math.div($px * 100, $design-width)}vw);
+}
+
+// ---- Shadows ----
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.12);

@@ -1,0 +1,163 @@
+@use "../../../styles/variables" as *;
+
+// Accordion "Häufige Fragen". One question open at a time.
+// Open/close is animated with grid-template-rows: 0fr → 1fr (smooth height without JS).
+
+.faq {
+    max-width: 1440px;
+    margin: 0 auto;
+    margin-top: fluid(80);
+    padding: fluid(120) fluid(117) 0;
+    font-family: $font-base;
+    color: #000;
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+    color: #000; // global h2 style makes it green, the design has black
+    font-size: fluid(44);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin: fluid(20) 0 0;
+    color: #1f1f1f;
+    font-size: max(16px, #{fluid(30)});
+    line-height: 1.3;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: fluid(26);
+    max-width: fluid(1140);
+    margin: fluid(56) auto 0;
+    text-align: left;
+}
+
+.item {
+    border: 1px solid #ece6d6;
+    border-radius: fluid(24);
+    background: $color-bg-soft;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.question {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+// The whole row is the button, easy to click
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: fluid(24);
+    width: 100%;
+    min-height: fluid(108);
+    padding: fluid(24) fluid(52) fluid(24) fluid(47);
+    border: none;
+    border-radius: inherit;
+    background: none;
+    color: #1f1f1f;
+    font-family: inherit;
+    font-size: max(16px, #{fluid(21)});
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: -2px;
+    }
+}
+
+.item:not(.open) .button {
+    border-radius: fluid(24);
+}
+
+.chevron {
+    flex-shrink: 0;
+    width: max(18px, #{fluid(24)});
+    height: max(18px, #{fluid(24)});
+    color: #1f1f1f;
+    transition: transform 0.3s ease;
+}
+
+.open .chevron {
+    transform: rotate(180deg);
+}
+
+// ---- Answer ----
+.panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; // closed answers are skipped by Tab and screen readers
+    transition: grid-template-rows 0.35s ease, visibility 0.35s;
+}
+
+.open .panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.panelInner {
+    overflow: hidden;
+}
+
+.answer {
+    margin: 0;
+    padding: 0 fluid(52) fluid(32) fluid(47);
+    color: #333;
+    font-size: max(15px, #{fluid(18)});
+    line-height: 1.6;
+}
+
+// ---- Phones (< 768px) ----
+@include below(tablet) {
+    .faq {
+        padding: 64px clamp(16px, 6vw, 32px) 0;
+    }
+
+    .title {
+        font-size: clamp(22px, 5.6vw, 28px);
+    }
+
+    .subtitle {
+        margin-top: 8px;
+        font-size: 16px;
+    }
+
+    .list {
+        gap: 14px;
+        margin-top: 24px;
+    }
+
+    .item,
+    .item:not(.open) .button {
+        border-radius: 20px;
+    }
+
+    .item {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .button {
+        min-height: 60px;
+        padding: 14px 18px 14px 18px;
+        font-size: 15px;
+    }
+
+    .open .button {
+        font-size: 17px;
+    }
+
+    .answer {
+        padding: 0 18px 18px;
+        font-size: 15px;
+    }
+}
